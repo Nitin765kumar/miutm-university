@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import icon %}
+{% block title %}News and events{% endblock %}
+{% block description %}Notices, upcoming events and announcements from {{ site.short }}: admissions, scholarships and campus news.{% endblock %}
+{% block content %}
+<section class="page-head photo-hero ph-auditorium">
+  <div class="wrap">
+    <ol class="crumbs"><li><a href="{{ url_for('index') }}">Home</a></li><li aria-current="page">News and events</li></ol>
+    <h1>News and events</h1>
+    <p>Notices from the university and what is coming up on campus.</p>
+    <div class="btn-row mt-md">
+      <a class="btn btn--gold" href="{{ url_for('calendar') }}">{{ icon('calendar') }}Academic calendar</a>
+      <a class="btn btn--line" href="{{ url_for('admission') }}">Admission dates</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {% if notices %}
+    {% set top = notices[0] %}
+    <article class="featured">
+      <img src="{{ asset('img/hero/gate-sm.webp') }}" alt="" loading="lazy" width="900" height="600">
+      <div>
+        <span class="ntag ntag--{{ top.category|lower }}">{{ top.category }}</span>
+        <h2>{{ top.title }}</h2>
+        <time datetime="{{ top.published_on }}">{{ top.published_on|dmy }}</time>
+        <p>{{ top.body }}</p>
+        <div class="btn-row mt-md">
+          {% if top.category == 'Admissions' and adm_state == 'open' %}<a class="btn btn--gold" href="{{ url_for('apply') }}">Apply now</a>{% endif %}
+          <a class="btn btn--line" href="{{ url_for('admission') }}">Read the admission guide</a>
+        </div>
+      </div>
+    </article>
+    {% endif %}
+
+    <div class="news-layout">
+      <div>
+        <div class="sect-head"><div><h2>Notices</h2><p class="muted" id="notice-count" aria-live="polite">{{ notices|length }} notices</p></div></div>
+        {% if notices %}
+        <div class="chips-filter" role="group" aria-label="Filter notices by category" data-chip-filter="#notice-list" data-chip-count="#notice-count" data-chip-noun="notice">
+          <button type="button" aria-pressed="true" data-cat="">All</button>
+          {% for cat in notices|map(attribute='category')|unique %}<button type="button" aria-pressed="false" data-cat="{{ cat }}">{{ cat }}</button>{% endfor %}
+        </div>
+        <ul class="feed" id="notice-list">
+          {% for n in notices %}
+          <li data-cat="{{ n.category }}">
+            <span class="ntag ntag--{{ n.category|lower }}">{{ n.category }}</span> <time datetime="{{ n.published_on }}">{{ n.published_on|dmy }}</time>
+            <h3>{{ n.title }}</h3>
+            <p>{{ n.body }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}<p class="muted">No notices right now.</p>{% endif %}
+      </div>
+
+      <aside>
+        <div class="sect-head"><div><h2>Upcoming events</h2></div></div>
+        {% if upcoming %}
+        <ul class="evgrid">
+          {% for e in upcoming %}
+          <li class="evcard">
+            <div class="evdate"><strong>{{ e.starts_on[8:10]|int }}</strong><span>{{ e.starts_on|mon_year }}</span></div>
+            <div>
+              <h3>{{ e.title }}</h3>
+              <p class="meta">{{ icon('calendar') }}{{ e.starts_on|dmy }}{% if e.ends_on %} to {{ e.ends_on|dmy }}{% endif %}{% if e.location %} &middot; {{ icon('pin') }}{{ e.location }}{% endif %}</p>
+              <p>{{ e.description }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}<p class="muted">No events are scheduled right now. Check the <a href="{{ url_for('calendar') }}">academic calendar</a>.</p>{% endif %}
+        {% if past %}
+        <h3 class="mt-lg">Recent events</h3>
+        <ul class="rows">
+          {% for e in past %}<li><strong>{{ e.title }}</strong><span>{{ e.starts_on|dmy }}{% if e.location %} &middot; {{ e.location }}{% endif %}</span></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="sect-head"><div><h2>Around campus</h2><p>Where the news happens.</p></div></div>
+    <ul class="photo-strip">
+      <li><img src="{{ asset('img/hero/auditorium-sm.webp') }}" alt="The smart auditorium" loading="lazy" width="900" height="600"><span>Smart auditorium</span></li>
+      <li><img src="{{ asset('img/hero/sports-sm.webp') }}" alt="The sports ground" loading="lazy" width="900" height="600"><span>Sports ground</span></li>
+      <li><img src="{{ asset('img/hero/hostel-sm.webp') }}" alt="The students' hostel" loading="lazy" width="900" height="600"><span>Students' hostel</span></li>
+      <li><img src="{{ asset('img/hero/cafeteria-sm.webp') }}" alt="The cafeteria" loading="lazy" width="900" height="600"><span>Cafeteria</span></li>
+    </ul>
+    {% if demo_mode %}<p class="fine">Illustrative renders of the campus.</p>{% endif %}
+  </div>
+</section>
+
+<section class="photo-hero band ph-admission">
+  <div class="wrap">
+    <h2>Do not miss a date</h2>
+    <p>Admission dates, term dates and events are all on the academic calendar. Questions about anything on this page go to the admissions office.</p>
+    <div class="btn-row mt-md">
+      <a class="btn btn--gold" href="{{ url_for('calendar') }}">Open the calendar</a>
+      <a class="btn btn--line" href="{{ url_for('guidelines') }}">Admission guidelines</a>
+      <a class="btn btn--line" href="{{ url_for('contact') }}">Contact us</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

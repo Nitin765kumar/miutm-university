@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import icon %}
+{% block title %}Programmes{% endblock %}
+{% block description %}All {{ courses|length }} programmes: degrees, diplomas and certificates in computing, AI, cyber security and management. Compare duration, fees and seats, then read the syllabus or apply.{% endblock %}
+
+{% block content %}
+{% set photo = {'BCA': 'lab', 'BBA': 'library', 'BTECH-CSE': 'aerial', 'BAI': 'navy', 'MCA': 'course', 'MBA': 'admission',
+                'DCSEH': 'gate', 'CSEH-ADV': 'auditorium', 'APP': 'students', 'FSD': 'lawn'} %}
+<section class="page-head photo-hero ph-course">
+  <div class="wrap">
+    <ol class="crumbs"><li><a href="{{ url_for('index') }}">Home</a></li><li aria-current="page">Programmes</li></ol>
+    <h1>Programmes</h1>
+    <p>{{ courses|length }} programmes from six-month certificates to postgraduate degrees. Every one has a semester-wise syllabus you can read before you apply.</p>
+    <div class="btn-row mt-md">
+      {% if adm_state == 'open' %}<a class="btn btn--gold" href="{{ url_for('apply') }}">Apply now {{ icon('arrow') }}</a>{% endif %}
+      <a class="btn btn--line" href="{{ url_for('downloads') }}">{{ icon('download') }}Prospectus and syllabus PDFs</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="stat-strip" aria-label="The programmes at a glance">
+      <div><strong>{{ courses|length }}</strong><span>Programmes</span></div>
+      <div><strong>{{ courses|map(attribute='school')|unique|list|length }}</strong><span>Schools</span></div>
+      <div><strong>{{ levels|length }}</strong><span>Levels, from certificate to postgraduate</span></div>
+      <div><strong>{{ courses|sum(attribute='seats') }}</strong><span>Seats in {{ cycle.session }}</span></div>
+    </div>
+
+    <div class="filters">
+      <div class="field">
+        <label for="prog-q">Search programmes</label>
+        <input class="input" id="prog-q" type="search" placeholder="For example: python, MBA, security" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="prog-school">School</label>
+        <select class="select" id="prog-school">
+          <option value="">All schools</option>
+          {% for s in courses|map(attribute='school')|unique %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+        </select>
+      </div>
+      <fieldset class="field span-2 filter-levels">
+        <legend class="label">Level</legend>
+        <div class="chips">
+          <input type="radio" name="level" id="lv-all" value="" checked><label for="lv-all">All</label>
+          {% for l in levels %}
+          <input type="radio" name="level" id="lv-{{ loop.index }}" value="{{ l }}"><label for="lv-{{ loop.index }}">{{ l }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    </div>
+
+    <p class="muted" id="prog-count" aria-live="polite">{{ courses|length }} programmes</p>
+    <ul class="pgrid" data-filter-list>
+      {% for c in courses %}
+      <li class="pcard" data-level="{{ c.level }}" data-school="{{ c.school }}"
+          data-text="{{ (c.name ~ ' ' ~ c.code ~ ' ' ~ c.school ~ ' ' ~ c.topics ~ ' ' ~ c.level)|lower }}">
+        <a class="pcard-media" href="{{ url_for('programme_detail', slug=c.slug) }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ asset('img/hero/' ~ photo.get(c.code, 'gate') ~ '-sm.webp') }}" alt="" loading="lazy" width="900" height="480">
+          <span class="pcard-level">{{ c.level }}</span>
+        </a>
+        <div class="pcard-body">
+          <div>
+            <h3><a href="{{ url_for('programme_detail', slug=c.slug) }}">{{ c.name }}</a></h3>
+            <p class="sub">{{ c.school }}</p>
+          </div>
+          <dl class="pcard-facts">
+            <div><dt>Duration</dt><dd>{{ c.duration }}</dd></div>
+            <div><dt>Fee</dt><dd>{{ c.fee|inr }} <small>{{ c.fee_period }}</small></dd></div>
+            <div><dt>Seats</dt><dd>{{ c.seats }}</dd></div>
+          </dl>
+          <p class="summary">{{ c.summary }}</p>
+          <ul class="tagline" aria-label="Topics">{% for t in c.topics.split(',')[:3] %}<li>{{ t.strip() }}</li>{% endfor %}</ul>
+          <div class="pcard-actions">
+            <a class="btn btn--navy btn--sm" href="{{ url_for('programme_detail', slug=c.slug) }}">View details</a>
+            <a class="btn btn--ghost btn--sm" href="{{ url_for('syllabus', slug=c.slug) }}">Syllabus</a>
+            {% if adm_state == 'open' %}<a class="btn btn--gold btn--sm" href="{{ url_for('apply', course=c.slug) }}">Apply</a>{% endif %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="prog-empty" id="prog-none" hidden>No programme matches your search. Clear a filter or <a href="{{ url_for('contact') }}">ask the admissions office</a>.</p>
+    {% if demo_mode %}<p class="fine">Fees and seats shown here are illustrative.</p>{% endif %}
+  </div>
+</section>
+
+<section class="photo-hero band ph-library">
+  <div class="wrap">
+    <h2>Not sure which programme fits you?</h2>
+    <p>Tell us your qualification and marks and the programme finder on the home page shows what you can apply to. Or talk to the admissions office, who can explain the differences.</p>
+    <div class="btn-row mt-md">
+      <a class="btn btn--gold" href="{{ url_for('index') }}#finder">Use the programme finder</a>
+      <a class="btn btn--line" href="{{ url_for('contact') }}">Talk to admissions</a>
+      <a class="btn btn--line" href="{{ url_for('fees') }}">Compare fees</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

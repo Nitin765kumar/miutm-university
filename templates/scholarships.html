@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import icon %}
+{% block title %}Scholarships{% endblock %}
+{% block description %}Merit, sports, economically weaker section and girl-child scholarships at {{ site.short }}: who can apply and how to claim.{% endblock %}
+{% block content %}
+<section class="page-head photo-hero ph-students">
+  <div class="wrap">
+    <ol class="crumbs"><li><a href="{{ url_for('admission') }}">Admissions</a></li><li aria-current="page">Scholarships</li></ol>
+    <h1>Scholarships</h1>
+    <p>Four routes to financial support. Most are decided from the application you already submit.</p>
+    <div class="btn-row mt-md">
+      {% if adm_state == 'open' %}<a class="btn btn--gold" href="{{ url_for('apply') }}">Apply now {{ icon('arrow') }}</a>{% endif %}
+      <a class="btn btn--line" href="{{ url_for('fees') }}">Fee structure</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sect-head"><div><h2>The four scholarships</h2><p>Find the one that fits and see how to claim it.</p></div></div>
+    <ul class="icards">
+      {% for name, who, how in items %}
+      <li class="icard">
+        <span class="ic">{{ icon('shield') }}</span>
+        <h3>{{ name }}</h3>
+        <dl><dt>Who can apply</dt><dd>{{ who|replace('Who: ', '') }}</dd><dt>How to claim</dt><dd>{{ how|replace('How to claim: ', '') }}</dd></dl>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="sect-head"><div><h2>How a scholarship is decided</h2></div></div>
+    <ol class="steps6">
+      <li><h3>Apply as usual</h3><p>Fill in the application. Your marks, category and details are what most scholarships are judged on.</p></li>
+      <li><h3>Upload the proof</h3><p>If you claim a reserved seat or an economic category, upload the certificate with your documents.</p></li>
+      <li><h3>Counselling</h3><p>Bring originals of your certificates. Sports and economically weaker section claims are checked here.</p></li>
+      <li><h3>Confirmation</h3><p>The admissions office confirms the amount and any conditions in writing.</p></li>
+    </ol>
+    <div class="callout mt-lg">
+      <p><strong>Amounts and last dates</strong> are confirmed by the admissions office each session. Write to <a href="mailto:{{ departments[4].email }}">{{ departments[4].email }}</a> or use the <a href="{{ url_for('contact') }}">contact form</a> with your application number.</p>
+      {% if demo_mode %}<p class="mb-0">{{ site.demo_notice }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="photo-hero band ph-admission">
+  <div class="wrap">
+    <h2>Start with the application</h2>
+    <p>You do not apply for a scholarship separately. Apply for your programme and claim the scholarship in the same application.</p>
+    <div class="btn-row mt-md">
+      {% if adm_state == 'open' %}<a class="btn btn--gold" href="{{ url_for('apply') }}">Apply now</a>{% endif %}
+      <a class="btn btn--line" href="{{ url_for('guidelines') }}">Admission guidelines</a>
+      <a class="btn btn--line" href="{{ url_for('refund_policy') }}">Refund policy</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

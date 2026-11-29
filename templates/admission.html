@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import icon %}
+{% block title %}Admissions {{ cycle.session }}{% endblock %}
+{% block description %}How to apply to {{ site.short }} for {{ cycle.session }}: the steps, dates, eligibility, fees, documents and answers to common questions.{% endblock %}
+
+{% block content %}
+<section class="page-head photo-hero ph-admission">
+  <div class="wrap">
+    <h1>Admissions {{ cycle.session }}</h1>
+    <p>Everything you need before you apply: how it works, the dates, who is eligible, what it costs and what to keep ready.</p>
+    <div class="btn-row mt-lg">
+      {% if adm_state == 'open' %}
+        <a class="btn btn--gold" href="{{ url_for('apply') }}">Start your application {{ icon('arrow') }}</a>
+      {% elif adm_state == 'upcoming' %}
+        <span class="btn btn--line" aria-disabled="true">Applications open {{ timeline[0].date|dmy }}</span>
+      {% else %}
+        <span class="btn btn--line" aria-disabled="true">Applications are closed</span>
+      {% endif %}
+      <a class="btn btn--line" href="{{ url_for('guidelines') }}">Admission guidelines</a>
+      <a class="btn btn--line" href="{{ url_for('track') }}">Track an application</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="stat-strip" aria-label="Admissions at a glance">
+      <div><strong>{{ timeline[0].date|dmy }}</strong><span>Applications open</span></div>
+      <div><strong>{{ timeline[1].date|dmy }}</strong><span>Applications close</span></div>
+      <div><strong>{{ app_fee|inr if app_fee else 'None' }}</strong><span>Application fee</span></div>
+      <div><strong>{{ courses|length }}</strong><span>Programmes to choose from</span></div>
+      <div><strong>{{ courses|sum(attribute='seats') }}</strong><span>Seats in {{ cycle.session }}</span></div>
+    </div>
+
+    <div class="sect-head"><div><h2>How admission works</h2><p>Six steps, all online. You can follow every one on your dashboard.</p></div></div>
+    <ol class="steps6">
+      <li><h3>Create an account and apply</h3><p>Sign up free, then fill in the five-step form: details, contact, education, documents and a review that looks like the printed form. Your progress is saved at every step.</p><span class="tag-note">Takes about 15 minutes</span></li>
+      <li><h3>Pay the application fee</h3><p>{{ (app_fee|inr ~ ' is paid once for each application.') if app_fee else 'There is no application fee.' }} Your application is submitted when the fee is paid. If a payment fails, try again; you will not be charged twice.</p><span class="tag-note">Receipt as a PDF</span></li>
+      <li><h3>Documents are verified</h3><p>The office checks what you uploaded. If a document is unclear you see exactly why and can upload a better copy from your dashboard.</p><span class="tag-note">You are notified of each decision</span></li>
+      <li><h3>Merit list</h3><p>Applicants for each programme are ranked by marks, then by the date they applied. The top applicants for the available seats are selected; the rest join the waiting list.</p><span class="tag-note">Ranks are published here</span></li>
+      <li><h3>Pay the admission fee</h3><p>Selected applicants pay the admission fee to secure the seat and approve their admission. A waitlisted applicant is selected automatically if a seat opens.</p><span class="tag-note">Admission letter as a PDF</span></li>
+      <li><h3>Counselling and confirmation</h3><p>Bring your original documents to counselling. Once they are verified your admission is confirmed and you receive your confirmation letter.</p><span class="tag-note">Then classes begin</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="sect-head"><div><h2>Key dates</h2><p>Dates are confirmed by the admissions office each session.</p></div><a class="btn btn--ghost btn--sm" href="{{ url_for('calendar') }}">{{ icon('calendar') }}Full academic calendar</a></div>
+    <ol class="dates">
+      {% for m in timeline %}
+      <li data-state="{{ m.state }}">
+        {% if m.state == 'next' %}<span class="d-tag">Next</span>{% endif %}
+        <time datetime="{{ m.date.isoformat() }}">{{ m.date|dmy }}</time>
+        <span class="d-label">{{ m.label }}</span>
+        <span class="d-note">{{ m.note }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sect-head"><div><h2>Eligibility and fees</h2><p>The application form checks these rules for you. Open a programme for its full page and syllabus.</p></div>
+      <a class="btn btn--ghost btn--sm" href="{{ url_for('fees') }}">Full fee structure</a></div>
+    <div class="table-scroll"><table class="syl syl--wide fee-table">
+      <thead><tr><th>Programme</th><th>Eligibility</th><th>Minimum marks</th><th>Duration</th><th>Programme fee</th><th>Admission fee</th></tr></thead>
+      <tbody>
+        {% for c in courses %}
+        <tr>
+          <td><a href="{{ url_for('programme_detail', slug=c.slug) }}"><strong>{{ c.name }}</strong></a><br><small class="muted">{{ c.level }}</small></td>
+          <td>{{ c.eligibility }}</td>
+          <td>{{ (c.min_percent ~ '%') if c.min_percent else 'None' }}</td>
+          <td>{{ c.duration }}</td>
+          <td>{{ c.fee|inr }} <small class="muted">{{ c.fee_period }}</small></td>
+          <td>{{ c.admission_fee|inr if c.admission_fee else 'None' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="fine">The application fee ({{ app_fee|inr if app_fee else 'none' }}) is separate. {% if demo_mode %}Fees are sample figures and payments on this site are a demonstration: no money is charged.{% endif %} See the <a href="{{ url_for('refund_policy') }}">refund and cancellation policy</a>.</p>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="wrap cols2">
+    <div>
+      <h2>Upload when you apply</h2>
+      <p>PDF, JPG or PNG, up to 2 MB each. You can also add them later from your dashboard.</p>
+      <ul class="checklist">
+        <li>{{ icon('check') }}Class 10 marksheet</li>
+        <li>{{ icon('check') }}Class 12 marksheet</li>
+        <li>{{ icon('check') }}Passport-size photograph</li>
+        <li>{{ icon('check') }}Degree or diploma marksheets, for postgraduate programmes and if you hold a diploma or degree</li>
+        <li>{{ icon('check') }}Category certificate, if you claim a reserved seat</li>
+      </ul>
+      <p><a href="{{ url_for('documents_required') }}">All about documents</a></p>
+    </div>
+    <div>
+      <h2>Bring to counselling</h2>
+      <p>Originals are checked in person before your admission is confirmed.</p>
+      <ul class="checklist">
+        <li>{{ icon('check') }}The originals of everything you uploaded</li>
+        <li>{{ icon('check') }}A photo identity document</li>
+        <li>{{ icon('check') }}Recent passport-size photographs</li>
+        <li>{{ icon('check') }}Transfer or migration certificate from your last institution</li>
+        <li>{{ icon('check') }}Your admission letter (download it from your dashboard)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sect-head"><div><h2>Scholarships</h2><p>Most are decided from the application you already submit.</p></div><a class="btn btn--ghost btn--sm" href="{{ url_for('scholarships') }}">All scholarships</a></div>
+    <ul class="icards">
+      {% for name, who, how in scholarships %}
+      <li class="icard"><span class="ic">{{ icon('shield') }}</span><h3>{{ name }}</h3><p>{{ who }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="section-head"><h2>Common questions</h2></div>
+    <div class="faq prose">
+      {% for f in faqs %}<details><summary>{{ f.question }}</summary><div>{{ f.answer }}</div></details>{% else %}<p class="muted">No questions yet.</p>{% endfor %}
+    </div>
+    <p class="mt-md">Something else? <a href="{{ url_for('contact') }}">Write to the admissions office</a> or <a href="{{ url_for('support') }}">open a help ticket</a>.</p>
+  </div>
+</section>
+
+<section class="photo-hero band ph-lawn">
+  <div class="wrap">
+    <h2>{{ 'Ready to apply?' if adm_state == 'open' else 'Get ready to apply' }}</h2>
+    <p>{% if adm_state == 'open' %}Applications close on {{ timeline[1].date|dmy }}. Create your account, save your draft as you go, and submit when you are ready.{% else %}Create your account now so you are ready when applications open.{% endif %}</p>
+    <div class="btn-row mt-md">
+      {% if adm_state == 'open' %}<a class="btn btn--gold" href="{{ url_for('apply') }}">Start your application {{ icon('arrow') }}</a>{% else %}<a class="btn btn--gold" href="{{ url_for('student.register') }}">Create an account</a>{% endif %}
+      <a class="btn btn--line" href="{{ url_for('programmes') }}">Browse programmes</a>
+      <a class="btn btn--line" href="{{ url_for('downloads') }}">{{ icon('download') }}Prospectus</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
