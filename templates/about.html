@@ -6,6 +6,13 @@
 {% block content %}
 <section class="page-head photo-hero ph-aerial">
   <div class="wrap">
+    <ol class="crumbs">
+      <li><a href="{{ url_for('index') }}">Home</a></li>
+      <li aria-current="page">About</li>
+    </ol>
+
+    <span class="eyebrow">About the university</span>
+
     <h1>About {{ site.short }}</h1>
     <p>{{ about.ABOUT_LEDE }}</p>
   </div>
@@ -46,7 +53,7 @@
       <p>{{ about.WHY_AYODHYA }}</p>
     </div>
     <div>
-      <img class="split-img split-img--short" src="{{ asset('img/students.webp') }}" width="1200" height="800" loading="lazy" alt="Students talking on the steps of the main building">
+      <img class="split-img split-img--short" src="{{ asset('img/students.webp') }}" width="1200" height="800" loading="lazy" alt="Illustration of students talking on the steps of the main building">
       <table class="facts-table mt-md">
         <tbody>
           <tr><th scope="row">Full name</th><td>{{ site.name }}</td></tr>
@@ -113,7 +120,7 @@
       {% for title, text in about.ACADEMIC_FRAMEWORK %}<li><strong>{{ title }}</strong><span>{{ text }}</span></li>{% endfor %}
     </ul>
 
-    <h3 class="mt-lg">The five schools</h3>
+    <h3 class="mt-lg">The {{ stats.schools }} schools</h3>
     <div class="schools">
       {% for school, items in schools.items() %}
       <div class="school">

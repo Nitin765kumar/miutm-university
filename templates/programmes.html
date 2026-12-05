@@ -4,16 +4,38 @@
 {% block description %}All {{ courses|length }} programmes: degrees, diplomas and certificates in computing, AI, cyber security and management. Compare duration, fees and seats, then read the syllabus or apply.{% endblock %}
 
 {% block content %}
-{% set photo = {'BCA': 'lab', 'BBA': 'library', 'BTECH-CSE': 'aerial', 'BAI': 'navy', 'MCA': 'course', 'MBA': 'admission',
-                'DCSEH': 'gate', 'CSEH-ADV': 'auditorium', 'APP': 'students', 'FSD': 'lawn'} %}
 <section class="page-head photo-hero ph-course">
   <div class="wrap">
-    <ol class="crumbs"><li><a href="{{ url_for('index') }}">Home</a></li><li aria-current="page">Programmes</li></ol>
-    <h1>Programmes</h1>
-    <p>{{ courses|length }} programmes from six-month certificates to postgraduate degrees. Every one has a semester-wise syllabus you can read before you apply.</p>
+    <ol class="crumbs">
+      <li><a href="{{ url_for('index') }}">Home</a></li>
+      <li aria-current="page">Programmes</li>
+    </ol>
+
+    <span class="eyebrow">Academic programmes</span>
+
+    <h1>Find the Programme That Fits Your Goals</h1>
+
+    <p>
+      Choose from {{ courses|length }} programmes, from six-month
+      certificates to postgraduate degrees. Every programme has a
+      semester-wise syllabus you can read before you apply.
+    </p>
+
+    <ul class="hero-facts">
+      <li>{{ icon('check') }} {{ courses|length }} programmes</li>
+      <li>{{ icon('check') }} Certificate to postgraduate</li>
+      <li>{{ icon('check') }} Syllabus available before you apply</li>
+    </ul>
+
     <div class="btn-row mt-md">
-      {% if adm_state == 'open' %}<a class="btn btn--gold" href="{{ url_for('apply') }}">Apply now {{ icon('arrow') }}</a>{% endif %}
-      <a class="btn btn--line" href="{{ url_for('downloads') }}">{{ icon('download') }}Prospectus and syllabus PDFs</a>
+      {% if adm_state == 'open' %}
+      <a class="btn btn--gold" href="{{ url_for('apply') }}">
+        Apply now {{ icon('arrow') }}
+      </a>
+      {% endif %}
+      <a class="btn btn--line" href="{{ url_for('downloads') }}">
+        {{ icon('download') }}Prospectus and syllabus PDFs
+      </a>
     </div>
   </div>
 </section>
@@ -55,12 +77,9 @@
       {% for c in courses %}
       <li class="pcard" data-level="{{ c.level }}" data-school="{{ c.school }}"
           data-text="{{ (c.name ~ ' ' ~ c.code ~ ' ' ~ c.school ~ ' ' ~ c.topics ~ ' ' ~ c.level)|lower }}">
-        <a class="pcard-media" href="{{ url_for('programme_detail', slug=c.slug) }}" tabindex="-1" aria-hidden="true">
-          <img src="{{ asset('img/hero/' ~ photo.get(c.code, 'gate') ~ '-sm.webp') }}" alt="" loading="lazy" width="900" height="480">
-          <span class="pcard-level">{{ c.level }}</span>
-        </a>
         <div class="pcard-body">
           <div>
+            <span class="pcard-tag">{{ c.level }}</span>
             <h3><a href="{{ url_for('programme_detail', slug=c.slug) }}">{{ c.name }}</a></h3>
             <p class="sub">{{ c.school }}</p>
           </div>

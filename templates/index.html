@@ -7,69 +7,99 @@
 {% set closes = (timeline|selectattr('key', 'equalto', 'closes')|first).date %}
 {% set opens = (timeline|selectattr('key', 'equalto', 'opens')|first).date %}
 
-<section class="hero photo-hero ph-lawn" aria-labelledby="hero-title">
-  <span class="bg-cap">Illustrative render</span>
-  <div class="wrap hero-grid">
-    <div>
-      <h1 id="hero-title">Study computing, engineering and management in Ayodhya.</h1>
-      <p class="lead">{{ stats.programmes }} programmes across {{ stats.schools }} schools, from six-month certificates to postgraduate degrees, built around projects you can show an employer.</p>
-      <div class="btn-row">
-        {% if adm_state == 'open' %}
-          <a class="btn btn--gold" href="{{ url_for('apply') }}">Apply for {{ cycle.session }} {{ icon('arrow') }}</a>
-        {% endif %}
-        <a class="btn btn--line" href="{{ url_for('programmes') }}">Browse programmes</a>
-      </div>
-      <p class="hero-note">
-        {{ icon('calendar') }}
-        {% if adm_state == 'open' %}
-          <span>Applications for {{ cycle.session }} close on {{ closes|dmy }}.</span>
-        {% elif adm_state == 'upcoming' %}
-          <span>Applications for {{ cycle.session }} open on {{ opens|dmy }}.</span>
-        {% else %}
-          <span>Applications for {{ cycle.session }} closed on {{ closes|dmy }}.</span>
-        {% endif %}
-      </p>
-    </div>
 
-      <div class="finder" id="finder" data-finder>
-        <h2>Find a programme you can apply to</h2>
-        <fieldset class="js-only">
-          <legend>Where are you now?</legend>
-          <div class="seg">
-            <input type="radio" name="stage" id="st-12" value="12" checked><label for="st-12">Finishing 12th</label>
-            <input type="radio" name="stage" id="st-deg" value="degree"><label for="st-deg">I have a degree</label>
-            <input type="radio" name="stage" id="st-short" value="short"><label for="st-short">Short course</label>
-          </div>
-        </fieldset>
-        <fieldset class="js-only" data-sub="12">
-          <legend>Did your 12th include Mathematics?</legend>
-          <div class="seg">
-            <input type="radio" name="sub12" id="s12-m" value="m" checked><label for="s12-m">Yes</label>
-            <input type="radio" name="sub12" id="s12-o" value="o"><label for="s12-o">No</label>
-          </div>
-        </fieldset>
-        <fieldset class="js-only" data-sub="degree" hidden>
-          <legend>Your degree subject</legend>
-          <div class="seg">
-            <input type="radio" name="subdeg" id="sd-c" value="c" checked><label for="sd-c">Computer science or IT</label>
-            <input type="radio" name="subdeg" id="sd-o" value="o"><label for="sd-o">Another subject</label>
-          </div>
-        </fieldset>
-        <div class="finder-out">
-          <p class="finder-count" aria-live="polite">All programmes</p>
-          <ul class="finder-list">
-            {% for c in courses %}
-            <li data-aud="{{ c.audience }}">
-              <a href="{{ url_for('programme_detail', slug=c.slug) }}">
-                <strong>{{ c.name }}</strong>
-                <span>{{ c.duration }} &middot; {{ c.fee|inr }}{{ '/yr' if c.fee_period == 'per year' else ' total' }}</span>
-              </a>
-            </li>
-            {% endfor %}
-          </ul>
-          <p class="finder-empty" hidden>No programme matches. Try another option or <a href="{{ url_for('contact') }}">ask the admissions office</a>.</p>
+
+
+<section class="hero photo-hero ph-lawn" aria-labelledby="hero-title">
+
+  <div class="wrap hero-grid">
+    <div class="hero-content">
+
+      <span class="eyebrow">Welcome to</span>
+
+      <h1 id="hero-title">
+        Maurya International University of Technology and Management
+      </h1>
+
+      <p class="lead">
+        Build your future in technology, engineering and management, in the
+        heart of Ayodhya. MIUTM brings three growing fields together on one
+        campus, so you learn, build and grow alongside students from
+        different disciplines.
+      </p>
+
+      <ul class="hero-points">
+        <li><strong>Technology</strong> Computing, software and emerging skills</li>
+        <li><strong>Engineering</strong> Concepts backed by practical work</li>
+        <li><strong>Management</strong> Leadership and business fundamentals</li>
+      </ul>
+
+      <div class="btn-row">
+        <a class="btn btn--gold" href="{{ url_for('programmes') }}">
+          Explore Programmes {{ icon('arrow') }}
+        </a>
+        <a class="btn btn--line" href="{{ url_for('about') }}">
+          About MIUTM
+        </a>
+      </div>
+
+      <p class="hero-note">
+        {{ icon('map-pin') }}
+        <span>Ayodhya, Uttar Pradesh, India</span>
+      </p>
+
+      <div class="hero-stats">
+        <div>
+          <strong>{{ stats.programmes }}</strong>
+          <span>Career-Focused Programmes</span>
+        </div>
+        <div>
+          <strong>{{ stats.schools }}</strong>
+          <span>Specialised Schools</span>
         </div>
       </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section intro-section" aria-labelledby="intro-title">
+  <div class="wrap intro-grid">
+
+    <div class="intro-copy">
+      <span class="eyebrow">Why students choose MIUTM</span>
+
+      <h2 id="intro-title">
+        Where Curiosity Becomes Career-Ready Skill
+      </h2>
+
+      <p>
+        From coding and circuits to boardroom strategy, MIUTM brings
+        computing, engineering and management together under one campus.
+        You don't just attend lectures: you build projects, solve real
+        problems and graduate with the confidence to step into the industry.
+      </p>
+
+      <a class="text-link" href="{{ url_for('about') }}">
+        Explore Life at MIUTM {{ icon('arrow') }}
+      </a>
+    </div>
+
+    <ol class="intro-cards">
+      <li class="intro-card">
+        <h3>Learn by Doing</h3>
+        <p>Projects, practicals and assignments that turn classroom concepts into working skills.</p>
+      </li>
+      <li class="intro-card">
+        <h3>One Campus, Three Disciplines</h3>
+        <p>Computing, engineering and management students learn side by side and work on ideas together.</p>
+      </li>
+      <li class="intro-card">
+        <h3>Ready for Your Career</h3>
+        <p>Communication, teamwork and problem solving are built into every programme, not added at the end.</p>
+      </li>
+    </ol>
+
   </div>
 </section>
 

@@ -5,13 +5,35 @@
 {% block content %}
 <section class="page-head photo-hero ph-auditorium">
   <div class="wrap">
-    <ol class="crumbs"><li><a href="{{ url_for('index') }}">Home</a></li><li aria-current="page">News and events</li></ol>
-    <h1>News and events</h1>
-    <p>Notices from the university and what is coming up on campus.</p>
+    <ol class="crumbs">
+      <li><a href="{{ url_for('index') }}">Home</a></li>
+      <li aria-current="page">News and events</li>
+    </ol>
+
+    <span class="eyebrow">Campus updates</span>
+
+    <h1>Stay Updated with MIUTM</h1>
+
+    <p>
+      Official notices, admission updates and upcoming events from
+      Maurya International University of Technology and Management,
+      all in one place.
+    </p>
+
     <div class="btn-row mt-md">
-      <a class="btn btn--gold" href="{{ url_for('calendar') }}">{{ icon('calendar') }}Academic calendar</a>
-      <a class="btn btn--line" href="{{ url_for('admission') }}">Admission dates</a>
+      <a class="btn btn--gold" href="{{ url_for('calendar') }}">
+        {{ icon('calendar') }}Academic calendar
+      </a>
+      <a class="btn btn--line" href="{{ url_for('admission') }}">
+        Admission dates
+      </a>
     </div>
+
+    <p class="hero-jump">
+      Jump to:
+      <a href="#notices">Latest notices</a>
+      <a href="#events">Upcoming events</a>
+    </p>
   </div>
 </section>
 

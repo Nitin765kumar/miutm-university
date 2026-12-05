@@ -4,14 +4,25 @@
 {% block description %}{{ course.name }} at {{ site.short }}: {{ course.duration }}, {{ course.fee|inr }} {{ course.fee_period }}, {{ course.seats }} seats, {{ credits }} credits. {{ course.summary }}{% endblock %}
 
 {% block content %}
-<section class="page-head photo-hero ph-lab">
+<section class="page-head photo-hero ph-course">
   <div class="wrap">
     <ol class="crumbs">
+      <li><a href="{{ url_for('index') }}">Home</a></li>
       <li><a href="{{ url_for('programmes') }}">Programmes</a></li>
       <li aria-current="page">{{ course.code }}</li>
     </ol>
+
+    <span class="eyebrow">{{ course.level }} &middot; {{ course.school }}</span>
+
     <h1>{{ course.name }}</h1>
     <p>{{ course.summary }}</p>
+
+    <ul class="hero-facts">
+      <li>Duration: <strong>{{ course.duration }}</strong></li>
+      <li>Seats: <strong>{{ course.seats }}</strong></li>
+      <li>Credits: <strong>{{ credits }}</strong></li>
+    </ul>
+
     <div class="btn-row mt-md">
       {% if adm_state == 'open' %}<a class="btn btn--gold" href="{{ url_for('apply', course=course.slug) }}">Apply now {{ icon('arrow') }}</a>{% endif %}
       <a class="btn btn--navy" href="{{ url_for('syllabus', slug=course.slug) }}">View syllabus</a>

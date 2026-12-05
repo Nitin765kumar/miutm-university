@@ -6,8 +6,28 @@
 {% block content %}
 <section class="page-head photo-hero ph-gate">
   <div class="wrap">
-    <h1>Contact us</h1>
-    <p>Choose the department that fits your question. We reply within two working days.</p>
+    <ol class="crumbs">
+      <li><a href="{{ url_for('index') }}">Home</a></li>
+      <li aria-current="page">Contact</li>
+    </ol>
+
+    <span class="eyebrow">Get in touch</span>
+
+    <h1>We're Here to Help</h1>
+
+    <p>
+      Choose the department that fits your question and send us a message.
+      We reply within two working days.
+    </p>
+
+    <ul class="hero-facts">
+      <li>{{ icon('check') }} Department-wise contacts</li>
+      <li>{{ icon('check') }} Reply within two working days</li>
+    </ul>
+
+    <div class="btn-row mt-md">
+      <a class="btn btn--line" href="{{ url_for('guidelines') }}">Admission guidelines</a>
+    </div>
   </div>
 </section>
 

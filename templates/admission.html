@@ -6,9 +6,32 @@
 {% block content %}
 <section class="page-head photo-hero ph-admission">
   <div class="wrap">
+    <ol class="crumbs">
+      <li><a href="{{ url_for('index') }}">Home</a></li>
+      <li aria-current="page">Admissions</li>
+    </ol>
+
+    <span class="eyebrow">
+      {% if adm_state == 'open' %}Admissions open
+      {% elif adm_state == 'upcoming' %}Admissions opening soon
+      {% else %}Admissions closed{% endif %}
+    </span>
+
     <h1>Admissions {{ cycle.session }}</h1>
-    <p>Everything you need before you apply: how it works, the dates, who is eligible, what it costs and what to keep ready.</p>
-    <div class="btn-row mt-lg">
+
+    <p>
+      Everything you need before you apply: how it works, the dates,
+      who is eligible, what it costs and what to keep ready.
+    </p>
+
+    <ul class="hero-facts">
+      <li>{{ icon('check') }} Key dates</li>
+      <li>{{ icon('check') }} Eligibility</li>
+      <li>{{ icon('check') }} Fees</li>
+      <li>{{ icon('check') }} Documents checklist</li>
+    </ul>
+
+    <div class="btn-row mt-md">
       {% if adm_state == 'open' %}
         <a class="btn btn--gold" href="{{ url_for('apply') }}">Start your application {{ icon('arrow') }}</a>
       {% elif adm_state == 'upcoming' %}
